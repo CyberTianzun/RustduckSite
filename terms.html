@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of Service — Rustduck</title>
+  <meta name="description" content="Official Terms of Service and End-User Agreement for the Rustduck native cross-protocol file transfer desktop application." />
+  <link rel="canonical" href="https://rustduck.eclosion.ai/terms.html" />
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icons/brand_logo.png" alt="Rustduck Logo" width="32" height="32" />
+        <span>Rustduck</span>
+        <span class="brand-badge">Legal</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" data-lang="en">Home</a>
+        <a href="./index.html" data-lang="zh">首页</a>
+
+        <a href="./privacy.html" data-lang="en">Privacy Policy</a>
+        <a href="./privacy.html" data-lang="zh">隐私政策</a>
+
+        <a href="./terms.html" class="active" data-lang="en">Terms of Service</a>
+        <a href="./terms.html" class="active" data-lang="zh">用户服务协议</a>
+
+        <a href="https://github.com/CyberTianzun/Rustduck" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <!-- ==================== ENGLISH VERSION ==================== -->
+      <article class="doc-content" data-lang="en">
+        <header class="doc-header">
+          <div class="section-eyebrow">Official User Agreement</div>
+          <h1>Terms of Service</h1>
+          <div class="doc-meta">
+            <span><strong>Application:</strong> Rustduck</span>
+            <span><strong>Effective Date:</strong> November 15, 2026</span>
+            <span><strong>Last Updated:</strong> November 15, 2026</span>
+          </div>
+        </header>
+
+        <div class="callout">
+          <strong>Summary:</strong> <strong>Rustduck</strong> is free, open-source desktop software licensed under the MIT License. It executes locally on your computer to connect you directly with your own servers, object buckets, and cloud drives. Please read these Terms carefully before downloading or using Rustduck.
+        </div>
+
+        <h2>1. Acceptance of Terms</h2>
+        <p>
+          By downloading, installing, compiling, or using the <strong>Rustduck</strong> desktop application ("Software") or accessing <a href="https://rustduck.eclosion.ai/">https://rustduck.eclosion.ai/</a> ("Website"), you agree to be bound by these Terms of Service ("Terms") and our <a href="https://rustduck.eclosion.ai/privacy.html">Privacy Policy</a>. If you do not agree to these Terms, do not install or use the Software.
+        </p>
+
+        <h2>2. Open-Source License</h2>
+        <p>
+          The Rustduck source code and official binary releases are made available under the permissive <strong>MIT License</strong> (<a href="https://github.com/CyberTianzun/Rustduck/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">https://github.com/CyberTianzun/Rustduck/blob/main/LICENSE</a>). Subject to the conditions of the MIT License, you are permitted to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, provided that the copyright notice and permission notice are included in all copies or substantial portions of the Software. Nothing in these Terms restricts any rights granted to you under the MIT License with respect to the source code.
+        </p>
+
+        <h2>3. Description of the Software</h2>
+        <p>
+          Rustduck is a client-side cross-protocol file transfer utility for Windows and macOS supporting SSH/SFTP, FTP/FTPS, S3-compatible object storage, SMB (v2/v3), WebDAV, Google Drive, and Microsoft OneDrive. Rustduck operates solely as a local user-agent on your device; we do not provide cloud storage space, hosting infrastructure, VPN/proxy servers, or managed backup services.
+        </p>
+
+        <h2>4. Third-Party Services &amp; Cloud Integrations</h2>
+        <p>
+          When you use Rustduck to connect to external servers or cloud storage providers—including <strong>Google Drive</strong>, <strong>Microsoft OneDrive</strong>, <strong>Amazon S3</strong>, <strong>Alibaba Cloud OSS</strong>, <strong>Tencent Cloud COS</strong>, <strong>Cloudflare R2</strong>, or self-hosted servers—your access to and use of those services is governed solely by the agreements, acceptable use policies, and API quotas established between you and the respective service provider (such as the <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google Terms of Service</a> and <a href="https://www.google.com/drive/terms-of-service/" target="_blank" rel="noopener noreferrer">Google Drive Additional Terms of Service</a>).
+        </p>
+        <ul>
+          <li>You represent that you are authorized to access every server, bucket, share, or cloud account you connect in Rustduck.</li>
+          <li>Rustduck is not affiliated with, endorsed by, or sponsored by Google LLC, Microsoft Corporation, Amazon Web Services, Inc., or any other third-party cloud storage vendor.</li>
+          <li>We are not responsible for any service outages, API rate limits, account suspensions, or data losses occurring on third-party platforms.</li>
+        </ul>
+
+        <h2>5. User Responsibilities, Credentials &amp; Data Safety</h2>
+        <p>Because Rustduck executes file operations directly at your instruction without an intermediary server, you acknowledge and agree that:</p>
+        <ul>
+          <li><strong>Destructive File Operations:</strong> File management actions such as deleting files/folders, overwriting existing objects, moving directories, or modifying S3 Canned ACL permissions take immediate effect on your local disk or remote storage backend. You are solely responsible for verifying target paths before confirming transfers or deletions, and for maintaining independent backups of critical data.</li>
+          <li><strong>Local Device &amp; Credential Security:</strong> While Rustduck stores passwords, private key passphrases, secret keys, and OAuth refresh tokens inside your operating system's native credential vault (Windows Credential Manager / macOS Keychain), you remain responsible for securing physical and administrative access to your computer and any exported bookmark files.</li>
+          <li><strong>Lawful Use:</strong> You agree not to use Rustduck for unauthorized intrusion, unlawful distribution of protected content, malware transmission, or any activity that violates applicable local, national, or international laws.</li>
+        </ul>
+
+        <h2>6. Privacy &amp; Google User Data Protection</h2>
+        <p>
+          Our collection, access, local storage, and protection of data—including Google user data accessed via Google Drive OAuth 2.0—are governed by our <a href="https://rustduck.eclosion.ai/privacy.html">Privacy Policy</a>. Rustduck strictly complies with the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including its Limited Use requirements.
+        </p>
+
+        <h2>7. Trademarks &amp; Branding</h2>
+        <p>
+          While the Rustduck source code is licensed under the MIT License, the "Rustduck" name, official duck emblem, and built-in OAuth client credentials registered with Google Cloud and Microsoft Entra ID identify official builds published by the Rustduck project. If you distribute modified forks of Rustduck, you must supply your own OAuth Client IDs and avoid misrepresenting modified builds as official Rustduck releases.
+        </p>
+
+        <h2>8. Disclaimer of Warranties</h2>
+        <p>
+          <strong>THE SOFTWARE AND WEBSITE ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, AND NONINFRINGEMENT.</strong> YOU ASSUME ALL RISK AS TO THE QUALITY, PERFORMANCE, AND DATA INTEGRITY OF FILE TRANSFERS PERFORMED USING THE SOFTWARE.
+        </p>
+
+        <h2>9. Limitation of Liability</h2>
+        <p>
+          TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE AUTHORS, CONTRIBUTORS, COPYRIGHT HOLDERS, OR ECLOSION BE LIABLE FOR ANY CLAIM, DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, WITHOUT LIMITATION, LOSS OR CORRUPTION OF DATA, UNAUTHORIZED BUCKET EXPOSURE, SERVICE INTERRUPTION, OR LOST PROFITS), HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT, ARISING IN ANY WAY OUT OF THE USE OF OR INABILITY TO USE THE SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+        </p>
+
+        <h2>10. Updates, Termination &amp; Revocation</h2>
+        <ul>
+          <li>You may stop using Rustduck at any time by uninstalling the Software from your computer and revoking any cloud OAuth authorizations (for example, at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>).</li>
+          <li>We reserve the right to update, modify, or discontinue built-in OAuth client integrations or these Terms at any time by posting updated Terms at <a href="https://rustduck.eclosion.ai/terms.html">https://rustduck.eclosion.ai/terms.html</a>.</li>
+        </ul>
+
+        <h2>11. Contact Information</h2>
+        <p>For questions regarding these Terms of Service, licensing, or compliance, please contact:</p>
+        <ul>
+          <li><strong>Email:</strong> <a href="mailto:hiro@eclosion.ai">hiro@eclosion.ai</a></li>
+          <li><strong>GitHub Repository:</strong> <a href="https://github.com/CyberTianzun/Rustduck" target="_blank" rel="noopener noreferrer">https://github.com/CyberTianzun/Rustduck</a></li>
+          <li><strong>Official Website:</strong> <a href="https://rustduck.eclosion.ai/">https://rustduck.eclosion.ai/</a></li>
+        </ul>
+      </article>
+
+      <!-- ==================== 简体中文版本 ==================== -->
+      <article class="doc-content" data-lang="zh">
+        <header class="doc-header">
+          <div class="section-eyebrow">官方软件使用条款</div>
+          <h1>用户服务协议 (Terms of Service)</h1>
+          <div class="doc-meta">
+            <span><strong>应用名称：</strong>Rustduck</span>
+            <span><strong>生效日期：</strong>2026 年 11 月 15 日</span>
+            <span><strong>最近更新：</strong>2026 年 11 月 15 日</span>
+          </div>
+        </header>
+
+        <div class="callout">
+          <strong>条款摘要：</strong><strong>Rustduck</strong> 是一款基于 MIT 开源协议免费提供的本地桌面文件传输软件，运行在您自己的计算机上并直连您所配置的服务器或云存储账号。请在下载、安装或使用 Rustduck 前仔细阅读本协议。
+        </div>
+
+        <h2>1. 协议的接受与确认</h2>
+        <p>
+          当您下载、安装、编译或使用 <strong>Rustduck</strong> 桌面客户端软件（以下简称“本软件”）或访问 <a href="https://rustduck.eclosion.ai/">https://rustduck.eclosion.ai/</a>（以下简称“本网站”）时，即表示您已阅读、理解并同意受本《用户服务协议》及《<a href="./privacy.html">隐私政策</a>》的约束。如果您不同意本协议的任何内容，请勿安装或使用本软件。
+        </p>
+
+        <h2>2. 开源许可说明（MIT License）</h2>
+        <p>
+          Rustduck 的源代码与官方发行版基于宽松的 <strong>MIT 开源许可证</strong>发布（详见 <a href="https://github.com/CyberTianzun/Rustduck/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">https://github.com/CyberTianzun/Rustduck/blob/main/LICENSE</a>）。在保留版权声明与许可声明的前提下，您可以自由使用、复制、修改、合并、发布和分发本软件。本协议中的任何条款均不限制您在 MIT 许可证下对源代码享有的合法权利。
+        </p>
+
+        <h2>3. 软件性质与服务范围</h2>
+        <p>
+          Rustduck 是一款面向 Windows 与 macOS 的本地跨协议文件传输客户端，支持 SSH/SFTP、FTP/FTPS、S3 兼容对象存储、SMB (v2/v3)、WebDAV、Google Drive 以及 Microsoft OneDrive。Rustduck 仅作为运行于您本地终端的客户端工具，我们不提供任何云存储空间、服务器托管、网络代理节点或数据托管备份服务。
+        </p>
+
+        <h2>4. 第三方服务与云盘授权</h2>
+        <p>
+          当您通过 Rustduck 连接第三方云服务或远程服务器（包括但不限于 <strong>Google Drive</strong>、<strong>Microsoft OneDrive</strong>、<strong>AWS S3</strong>、<strong>阿里云 OSS</strong>、<strong>腾讯云 COS</strong>、<strong>Cloudflare R2</strong> 或自建服务器）时，您对该等服务的使用受您与相应服务提供商之间的服务条款、可接受使用政策及 API 配额限制约束（例如《<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google 服务条款</a>》及《<a href="https://www.google.com/drive/terms-of-service/" target="_blank" rel="noopener noreferrer">Google Drive 附加服务条款</a>》）。
+        </p>
+        <ul>
+          <li>您声明并保证，您对在 Rustduck 中配置和连接的每一台服务器、对象存储桶、共享目录或云盘账号均拥有合法的访问与操作授权。</li>
+          <li>Rustduck 与 Google LLC、Microsoft Corporation、Amazon Web Services 或其他第三方云厂商不存在隶属、赞助或官方背书关系。</li>
+          <li>对于因第三方云平台故障、接口限流、账号封禁或网络中断导致的任何影响，Rustduck 不承担责任。</li>
+        </ul>
+
+        <h2>5. 用户责任、凭据保管与数据安全</h2>
+        <p>鉴于 Rustduck 直接在您的本地计算机上执行您下达的文件操作指令，您理解并同意：</p>
+        <ul>
+          <li><strong>高风险文件操作确认：</strong>删除文件或文件夹、覆盖同名文件、移动目录或设置对象存储访问权限（如 S3 Canned ACL）等操作将直接在您的本地磁盘或远程存储上生效。请在执行传输、覆盖或删除前仔细核对目标路径，并自行对重要数据进行独立备份。</li>
+          <li><strong>本机与导出文件安全：</strong>尽管本软件默认使用操作系统原生安全凭据库（Windows 凭据管理器 / macOS 钥匙串）加密存储密码与 OAuth 令牌，您仍需妥善保护您个人电脑的操作系统账户安全，以及您主动导出的任何收藏夹备份文件。</li>
+          <li><strong>合法合规使用：</strong>您不得利用本软件从事未经授权的网络入侵、非法传播侵权内容、恶意软件分发或任何违反适用法律法规的行为。</li>
+        </ul>
+
+        <h2>6. 隐私保护与 Google 用户数据合规</h2>
+        <p>
+          有关本软件如何访问、本地存储及保护您的数据（包括通过 Google Drive OAuth 2.0 访问的 Google 用户数据），请参阅我们的《<a href="./privacy.html">隐私政策</a>》。Rustduck 严格遵守《<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API 服务用户数据政策</a>》及其“有限使用（Limited Use）”要求。
+        </p>
+
+        <h2>7. 品牌标识与第三方衍生构建</h2>
+        <p>
+          尽管 Rustduck 源代码遵循 MIT 许可证，但“Rustduck”名称、官方图标以及官方版本内置注册于 Google Cloud 与 Microsoft Entra ID 的 OAuth 客户端标识仅用于标识官方构建版本。如果您分发修改后的衍生版本（Fork），您必须配置您自己申请的 OAuth Client ID，且不得将修改版冒充为官方发行版本。
+        </p>
+
+        <h2>8. 免责声明（按“原样”提供）</h2>
+        <p>
+          <strong>本软件及本网站均按“原样（AS IS）”和“现有状态（AS AVAILABLE）”免费提供，不附带任何明示或暗示的担保，包括但不限于对适销性、特定用途适用性、准确性及不侵权的暗示担保。</strong>使用本软件进行文件传输、管理及权限配置的一切风险均由您自行承担。
+        </p>
+
+        <h2>9. 责任限制</h2>
+        <p>
+          在适用法律允许的最大范围内，无论基于合同、侵权（包括过失）还是严格责任理论，Rustduck 的作者、贡献者、版权持有人或 Eclosion 均不对因使用或无法使用本软件而导致的任何直接、间接、附带、特殊、惩罚性或后果性损害（包括但不限于数据丢失或损坏、存储桶权限误配、业务中断或利润损失）承担赔偿责任，即使事先已被告知发生此类损害的可能性。
+        </p>
+
+        <h2>10. 协议更新与终止</h2>
+        <ul>
+          <li>您可以随时通过卸载本软件并在对应云平台（如 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>）撤销 OAuth 授权来停止使用本软件。</li>
+          <li>我们保留根据软件演进或法律法规要求更新本协议的权利，更新后的协议将发布于 <a href="https://rustduck.eclosion.ai/terms.html">https://rustduck.eclosion.ai/terms.html</a>。</li>
+        </ul>
+
+        <h2>11. 联系方式</h2>
+        <p>如您对本《用户服务协议》、开源许可或合规事宜有任何疑问，请联系：</p>
+        <ul>
+          <li><strong>电子邮箱：</strong><a href="mailto:hiro@eclosion.ai">hiro@eclosion.ai</a></li>
+          <li><strong>GitHub 开源仓库：</strong><a href="https://github.com/CyberTianzun/Rustduck" target="_blank" rel="noopener noreferrer">https://github.com/CyberTianzun/Rustduck</a></li>
+          <li><strong>官方网站：</strong><a href="https://rustduck.eclosion.ai/">https://rustduck.eclosion.ai/</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text);">Rustduck</strong> — Copyright &copy; 2026 Rustduck Contributors &amp; Eclosion (<a href="mailto:hiro@eclosion.ai">hiro@eclosion.ai</a>).
+      </div>
+      <div class="footer-links">
+        <a href="./index.html" data-lang="en">Home</a>
+        <a href="./index.html" data-lang="zh">首页</a>
+        <a href="./privacy.html" data-lang="en">Privacy Policy</a>
+        <a href="./privacy.html" data-lang="zh">隐私政策</a>
+        <a href="./terms.html" data-lang="en">Terms of Service</a>
+        <a href="./terms.html" data-lang="zh">用户服务协议</a>
+        <a href="https://github.com/CyberTianzun/Rustduck" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
