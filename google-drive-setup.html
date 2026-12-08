@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Google Drive 3-Minute Setup Guide — Rustduck</title>
+  <meta name="description" content="Step-by-step illustrated guide to creating your own free personal Google Cloud Desktop OAuth Client ID and Client Secret for Rustduck in 3 minutes." />
+  <link rel="canonical" href="https://rustduck.eclosion.ai/google-drive-setup.html" />
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icons/brand_logo.png" alt="Rustduck Logo" width="32" height="32" />
+        <span>Rustduck</span>
+        <span class="brand-badge">Guide</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html" data-lang="en">Home</a>
+        <a href="./index.html" data-lang="zh">首页</a>
+
+        <a href="./google-drive-setup.html" class="active" data-lang="en">Google Drive Guide</a>
+        <a href="./google-drive-setup.html" class="active" data-lang="zh">Google Drive 教程</a>
+
+        <a href="./privacy.html" data-lang="en">Privacy Policy</a>
+        <a href="./privacy.html" data-lang="zh">隐私政策</a>
+
+        <a href="./terms.html" data-lang="en">Terms of Service</a>
+        <a href="./terms.html" data-lang="zh">用户服务协议</a>
+
+        <a href="https://github.com/CyberTianzun/Rustduck" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <!-- ==================== ENGLISH VERSION ==================== -->
+      <article class="doc-content" data-lang="en">
+        <header class="doc-header">
+          <div class="section-eyebrow">Illustrated Setup Guide · ~3 Minutes</div>
+          <h1>Connect Google Drive with Your Own OAuth Client ID</h1>
+          <div class="doc-meta">
+            <span><strong>Applies to:</strong> Rustduck (Windows &amp; macOS)</span>
+            <span><strong>Cost:</strong> $0 / Free (No credit card required)</span>
+            <span><strong>Updated:</strong> December 1, 2026</span>
+          </div>
+        </header>
+
+        <div class="callout callout-amber">
+          <strong>Why do I need my own Google OAuth Client ID?</strong><br />
+          Rustduck is a free, MIT-licensed open-source desktop client with zero backend servers. Google requires third-party apps distributing a shared full-access Google Drive Client ID to pay <strong>$540+/year</strong> for recurring third-party CASA security audits. Just like <strong>rclone</strong>, Rustduck lets you create your own private Google Cloud Desktop OAuth client for free—giving you dedicated API quota, zero third-party intermediaries, and full Google Drive file management.
+        </div>
+
+        <div class="quick-facts">
+          <div class="quick-fact">
+            <div class="quick-fact-label">Time Needed</div>
+            <div class="quick-fact-value">~3 Minutes (One-time)</div>
+          </div>
+          <div class="quick-fact">
+            <div class="quick-fact-label">Google Cloud Cost</div>
+            <div class="quick-fact-value">100% Free · No Billing</div>
+          </div>
+          <div class="quick-fact">
+            <div class="quick-fact-label">Refresh Token</div>
+            <div class="quick-fact-value">Long-lived (In Production)</div>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <section class="guide-step">
+          <div class="step-header">
+            <span class="step-num">1</span>
+            <h2>Create a Google Cloud Project</h2>
+          </div>
+          <ol>
+            <li>Open <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> and sign in with your Google account.</li>
+            <li>Click the <strong>Project Selector</strong> in the top-left navigation bar, then click <strong>New Project</strong>.</li>
+            <li>Enter any name (for example, <code>Rustduck Personal</code>), click <strong>Create</strong>, and make sure the new project is selected at the top bar.</li>
+          </ol>
+
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 760 220" role="img" aria-label="Step 1: Create a new project in Google Cloud Console">
+              <rect width="760" height="220" fill="#0d1118" />
+              <!-- Top bar -->
+              <rect x="0" y="0" width="760" height="46" fill="#161c28" />
+              <line x1="0" y1="46" x2="760" y2="46" stroke="#283246" />
+              <circle cx="26" cy="23" r="8" fill="#38bdf8" opacity="0.9" />
+              <text x="44" y="28" fill="#e2e8f0" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Google Cloud</text>
+              <!-- Highlighted project selector -->
+              <rect x="160" y="9" width="190" height="28" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+              <text x="174" y="27" fill="#fde68a" font-size="12" font-weight="600" font-family="system-ui, sans-serif">Select a project ▾</text>
+              <circle cx="350" cy="9" r="10" fill="#f59e0b" />
+              <text x="350" y="13" text-anchor="middle" fill="#0b0d11" font-size="11" font-weight="800" font-family="system-ui, sans-serif">1</text>
+
+              <!-- Modal -->
+              <rect x="160" y="62" width="440" height="140" rx="10" fill="#141925" stroke="#334155" />
+              <text x="182" y="90" fill="#f8fafc" font-size="14" font-weight="700" font-family="system-ui, sans-serif">New Project</text>
+              <rect x="486" y="72" width="96" height="26" rx="6" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-width="1.5" />
+              <text x="534" y="89" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700" font-family="system-ui, sans-serif">NEW PROJECT</text>
+
+              <text x="182" y="118" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">Project name *</text>
+              <rect x="182" y="125" width="280" height="32" rx="6" fill="#0b0e14" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="194" y="145" fill="#f1f5f9" font-size="12.5" font-family="ui-monospace, monospace">Rustduck Personal</text>
+
+              <rect x="486" y="125" width="96" height="32" rx="6" fill="#10b981" />
+              <text x="534" y="145" text-anchor="middle" fill="#052e16" font-size="12" font-weight="700" font-family="system-ui, sans-serif">Create</text>
+              <text x="182" y="182" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">No billing account or credit card needed — completely free.</text>
+            </svg>
+            <figcaption class="diagram-caption">Step 1 — Create and select your personal project in Google Cloud Console.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="guide-step">
+          <div class="step-header">
+            <span class="step-num">2</span>
+            <h2>Enable the Google Drive API</h2>
+          </div>
+          <ol>
+            <li>Open <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener noreferrer">Google Drive API in API Library</a> (or navigate via left menu: <strong>APIs &amp; Services → Library</strong> and search <code>Google Drive API</code>).</li>
+            <li>Click the blue <strong>Enable</strong> button and wait a few seconds for activation to finish.</li>
+          </ol>
+
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 760 190" role="img" aria-label="Step 2: Enable Google Drive API in API Library">
+              <rect width="760" height="190" fill="#0d1118" />
+              <!-- Sidebar -->
+              <rect x="0" y="0" width="188" height="190" fill="#121722" />
+              <line x1="188" y1="0" x2="188" y2="190" stroke="#263042" />
+              <text x="18" y="34" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui, sans-serif">APIs &amp; SERVICES</text>
+              <rect x="10" y="48" width="168" height="30" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1" />
+              <text x="22" y="67" fill="#7dd3fc" font-size="12" font-weight="600" font-family="system-ui, sans-serif">Library</text>
+              <text x="22" y="102" fill="#64748b" font-size="12" font-family="system-ui, sans-serif">Enabled APIs</text>
+              <text x="22" y="128" fill="#64748b" font-size="12" font-family="system-ui, sans-serif">Credentials</text>
+
+              <!-- Main area -->
+              <rect x="218" y="24" width="510" height="142" rx="10" fill="#141925" stroke="#2d3748" />
+              <rect x="240" y="44" width="44" height="44" rx="10" fill="#1d4ed8" fill-opacity="0.22" stroke="#38bdf8" />
+              <polygon points="262,53 274,74 250,74" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+              <text x="298" y="63" fill="#f8fafc" font-size="16" font-weight="700" font-family="system-ui, sans-serif">Google Drive API</text>
+              <text x="298" y="82" fill="#94a3b8" font-size="12" font-family="system-ui, sans-serif">Google Enterprise API · Create and manage resources in Google Drive</text>
+
+              <rect x="298" y="104" width="112" height="36" rx="7" fill="#38bdf8" />
+              <text x="354" y="126" text-anchor="middle" fill="#082f49" font-size="13" font-weight="800" font-family="system-ui, sans-serif">ENABLE</text>
+              <line x1="422" y1="122" x2="472" y2="122" stroke="#f59e0b" stroke-width="2" />
+              <text x="480" y="126" fill="#fbbf24" font-size="12" font-weight="600" font-family="system-ui, sans-serif">Click Enable</text>
+            </svg>
+            <figcaption class="diagram-caption">Step 2 — Enable <strong>Google Drive API</strong> inside your newly created project.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="guide-step">
+          <div class="step-header">
+            <span class="step-num">3</span>
+            <h2>Set Up Google Auth Platform &amp; Publish for Personal Use</h2>
+          </div>
+          <ol>
+            <li>Open <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener noreferrer">Google Auth Platform → Overview</a> and click <strong>Get Started</strong> (if not yet initialized):
+              <ul>
+                <li><strong>App name:</strong> e.g. <code>Rustduck Personal</code></li>
+                <li><strong>User support email:</strong> select your Gmail address</li>
+                <li><strong>Audience:</strong> select <strong>External</strong> (or <strong>Internal</strong> if you use a paid Google Workspace org account)</li>
+                <li><strong>Contact information:</strong> enter your Gmail address → click <strong>Create</strong></li>
+              </ul>
+            </li>
+            <li>Go to <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener noreferrer">Google Auth Platform → Audience</a> and click <strong>Publish App</strong> (confirm switching from <em>Testing</em> to <em>In production</em>).</li>
+          </ol>
+
+          <div class="callout">
+            <strong>Important — Why click "Publish App" (without submitting for verification)?</strong><br />
+            If you leave Audience in <code>Testing</code> mode, Google automatically expires OAuth refresh tokens <strong>every 7 days</strong>, forcing you to re-login every week. Clicking <strong>Publish App</strong> switches your personal project to <code>In production</code> so refresh tokens stay valid long-term. You do <strong>NOT</strong> need to open <em>Verification Center</em> or submit your app to Google—unverified personal apps work immediately for up to 100 users.
+          </div>
+
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 760 218" role="img" aria-label="Step 3: Click Publish App under Google Auth Platform Audience">
+              <rect width="760" height="218" fill="#0d1118" />
+              <!-- Sidebar -->
+              <rect x="0" y="0" width="198" height="218" fill="#121722" />
+              <line x1="198" y1="0" x2="198" y2="218" stroke="#263042" />
+              <text x="16" y="30" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui, sans-serif">GOOGLE AUTH PLATFORM</text>
+              <text x="20" y="58" fill="#64748b" font-size="12" font-family="system-ui, sans-serif">Overview</text>
+              <rect x="10" y="70" width="178" height="30" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+              <text x="20" y="89" fill="#fde68a" font-size="12" font-weight="700" font-family="system-ui, sans-serif">Audience</text>
+              <text x="20" y="122" fill="#94a3b8" font-size="12" font-family="system-ui, sans-serif">Clients  (Step 4)</text>
+              <text x="20" y="150" fill="#64748b" font-size="12" font-family="system-ui, sans-serif">Data Access</text>
+              <text x="20" y="178" fill="#ef4444" font-size="11.5" font-family="system-ui, sans-serif">Verification Center (Skip!)</text>
+
+              <!-- Main panel -->
+              <rect x="224" y="22" width="510" height="174" rx="10" fill="#141925" stroke="#2d3748" />
+              <text x="246" y="50" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui, sans-serif">Publishing status</text>
+              <text x="246" y="74" fill="#94a3b8" font-size="12" font-family="system-ui, sans-serif">User type: External</text>
+              <rect x="246" y="88" width="132" height="34" rx="7" fill="#f59e0b" />
+              <text x="312" y="109" text-anchor="middle" fill="#0b0d11" font-size="12.5" font-weight="800" font-family="system-ui, sans-serif">PUBLISH APP</text>
+
+              <!-- Result pill -->
+              <path d="M 388 105 L 428 105" stroke="#10b981" stroke-width="2" />
+              <polygon points="428,100 438,105 428,110" fill="#10b981" />
+              <rect x="444" y="84" width="268" height="44" rx="8" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.5" />
+              <text x="458" y="102" fill="#34d399" font-size="12" font-weight="700" font-family="system-ui, sans-serif">Status: In production</text>
+              <text x="458" y="119" fill="#a7f3d0" font-size="11" font-family="system-ui, sans-serif">Refresh tokens will NOT expire after 7 days</text>
+
+              <text x="246" y="156" fill="#cbd5e1" font-size="11.5" font-family="system-ui, sans-serif">✓ Do NOT click "Prepare for verification" or submit for Google review.</text>
+              <text x="246" y="176" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">✓ No verification is required for your personal Google Cloud project.</text>
+            </svg>
+            <figcaption class="diagram-caption">Step 3 — Switch Publishing status to <strong>In production</strong> so tokens stay valid, and skip Verification Center.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Step 4 -->
+        <section class="guide-step">
+          <div class="step-header">
+            <span class="step-num">4</span>
+            <h2>Create a "Desktop app" OAuth Client ID &amp; Secret</h2>
+          </div>
+          <ol>
+            <li>Open <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener noreferrer">Google Auth Platform → Clients</a> and click <strong>+ Create Client</strong>.</li>
+            <li>For <strong>Application type</strong>, choose <strong>Desktop app</strong> (do <em>not</em> choose Web application—Desktop app automatically permits Rustduck's localhost loopback <code>http://127.0.0.1</code> callback without manual redirect URI setup).</li>
+            <li>Give it a name (e.g. <code>Rustduck Desktop</code>) and click <strong>Create</strong>.</li>
+            <li>Copy both the <strong>Client ID</strong> (ends with <code>.apps.googleusercontent.com</code>) and the <strong>Client Secret</strong> (usually starts with <code>GOCSPX-</code>).</li>
+          </ol>
+
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 760 220" role="img" aria-label="Step 4: Create Desktop app OAuth Client ID and Client Secret">
+              <rect width="760" height="220" fill="#0d1118" />
+              <!-- Left card: Create form -->
+              <rect x="22" y="20" width="330" height="180" rx="10" fill="#141925" stroke="#2d3748" />
+              <text x="42" y="48" fill="#f8fafc" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Create OAuth client ID</text>
+              <text x="42" y="76" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">Application type *</text>
+              <rect x="42" y="84" width="290" height="32" rx="6" fill="#0b0e14" stroke="#f59e0b" stroke-width="1.8" />
+              <text x="54" y="104" fill="#fde68a" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Desktop app ▾</text>
+              <text x="42" y="138" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">Name *</text>
+              <rect x="42" y="146" width="190" height="30" rx="6" fill="#0b0e14" stroke="#334155" />
+              <text x="54" y="165" fill="#e2e8f0" font-size="12" font-family="ui-monospace, monospace">Rustduck Desktop</text>
+              <rect x="244" y="146" width="88" height="30" rx="6" fill="#38bdf8" />
+              <text x="288" y="165" text-anchor="middle" fill="#082f49" font-size="12" font-weight="700" font-family="system-ui, sans-serif">Create</text>
+
+              <!-- Arrow -->
+              <line x1="364" y1="110" x2="394" y2="110" stroke="#10b981" stroke-width="2" />
+              <polygon points="394,105 404,110 394,115" fill="#10b981" />
+
+              <!-- Right card: Generated credentials -->
+              <rect x="412" y="20" width="326" height="180" rx="10" fill="#141925" stroke="#10b981" stroke-opacity="0.55" />
+              <text x="432" y="48" fill="#34d399" font-size="14" font-weight="700" font-family="system-ui, sans-serif">OAuth client created</text>
+
+              <text x="432" y="76" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">Your Client ID</text>
+              <rect x="432" y="83" width="286" height="30" rx="6" fill="#0b0e14" stroke="#334155" />
+              <text x="442" y="102" fill="#fde68a" font-size="11" font-family="ui-monospace, monospace">123456-abc...apps.googleusercontent.com</text>
+
+              <text x="432" y="134" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">Your Client Secret</text>
+              <rect x="432" y="141" width="286" height="30" rx="6" fill="#0b0e14" stroke="#334155" />
+              <text x="442" y="160" fill="#fde68a" font-size="11" font-family="ui-monospace, monospace">GOCSPX-xxxxxxxxxxxxxxxxxxxxxxxx</text>
+            </svg>
+            <figcaption class="diagram-caption">Step 4 — Select <strong>Desktop app</strong> and copy both your Client ID and Client Secret.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Step 5 -->
+        <section class="guide-step">
+          <div class="step-header">
+            <span class="step-num">5</span>
+            <h2>Paste into Rustduck &amp; Authorize in Browser</h2>
+          </div>
+          <ol>
+            <li>In Rustduck, select <strong>Google Drive</strong>, paste your <strong>Client ID</strong> and <strong>Client Secret</strong>, then click <strong>Authorize in Browser</strong>.</li>
+            <li>When your browser opens Google's consent screen, you will see <em>"Google hasn't verified this app"</em>—this is completely expected because it is your own private Google Cloud project.</li>
+            <li>Click <strong>Advanced</strong> (bottom-left) → click <strong>Go to Rustduck Personal (unsafe)</strong> → check the Google Drive permission box → click <strong>Continue</strong>.</li>
+            <li>Rustduck automatically receives the local loopback token, encrypts the refresh token inside <strong>Windows Credential Manager / macOS Keychain</strong>, and you can click <strong>Connect</strong>!</li>
+          </ol>
+
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 760 232" role="img" aria-label="Step 5: Paste credentials in Rustduck and proceed through the unverified personal app warning">
+              <rect width="760" height="232" fill="#0d1118" />
+              <!-- Left: Rustduck form -->
+              <rect x="22" y="20" width="332" height="192" rx="10" fill="#141925" stroke="#2d3748" />
+              <text x="40" y="46" fill="#f8fafc" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Rustduck · Google Drive</text>
+              <text x="40" y="72" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">OAuth Client ID</text>
+              <rect x="40" y="79" width="296" height="28" rx="6" fill="#0b0e14" stroke="#334155" />
+              <text x="50" y="97" fill="#cbd5e1" font-size="11" font-family="ui-monospace, monospace">123456-abc...apps.googleusercontent.com</text>
+              <text x="40" y="126" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">OAuth Client Secret</text>
+              <rect x="40" y="133" width="296" height="28" rx="6" fill="#0b0e14" stroke="#334155" />
+              <text x="50" y="151" fill="#cbd5e1" font-size="11" font-family="ui-monospace, monospace">GOCSPX-••••••••••••••••••••••••</text>
+              <rect x="176" y="172" width="160" height="28" rx="6" fill="#38bdf8" />
+              <text x="256" y="190" text-anchor="middle" fill="#082f49" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">Authorize in Browser</text>
+
+              <!-- Arrow -->
+              <line x1="366" y1="116" x2="394" y2="116" stroke="#f59e0b" stroke-width="2" />
+              <polygon points="394,111 404,116 394,121" fill="#f59e0b" />
+
+              <!-- Right: Google warning screen -->
+              <rect x="412" y="20" width="326" height="192" rx="10" fill="#181f2e" stroke="#f59e0b" stroke-opacity="0.5" />
+              <circle cx="440" cy="48" r="12" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" />
+              <text x="440" y="53" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="800" font-family="system-ui, sans-serif">!</text>
+              <text x="462" y="52" fill="#f8fafc" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Google hasn't verified this app</text>
+              <text x="432" y="78" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif">Normal for your own private Google Cloud project.</text>
+
+              <!-- Step 5a Advanced -->
+              <rect x="432" y="96" width="92" height="26" rx="5" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" />
+              <text x="478" y="113" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">1. Advanced</text>
+
+              <!-- Step 5b Go to unsafe -->
+              <rect x="432" y="132" width="286" height="28" rx="5" fill="#10b981" fill-opacity="0.14" stroke="#10b981" />
+              <text x="444" y="150" fill="#34d399" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">2. Go to Rustduck Personal (unsafe)</text>
+
+              <!-- Step 5c Continue -->
+              <text x="432" y="186" fill="#cbd5e1" font-size="11.5" font-family="system-ui, sans-serif">3. Check Drive permission box → click <tspan fill="#38bdf8" font-weight="700">Continue</tspan></text>
+            </svg>
+            <figcaption class="diagram-caption">Step 5 — Paste credentials into Rustduck and click <strong>Advanced → Go to ... (unsafe)</strong> on first login.</figcaption>
+          </figure>
+        </section>
+
+        <h2>Troubleshooting &amp; FAQ</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Does Google Cloud charge anything or ask for a credit card?</h3>
+            <p>No. Creating a project, enabling the Google Drive API, and generating a personal Desktop OAuth Client ID are 100% free and do not require setting up a billing account.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why did Google Drive ask me to re-authorize after 7 days?</h3>
+            <p>That happens if your project's Audience publishing status is still <code>Testing</code>. Open <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener noreferrer">Audience</a>, click <strong>Publish App</strong> (Step 3), and re-authorize once in Rustduck.</p>
+          </div>
+          <div class="faq-item">
+            <h3>I see <code>Error 403: access_denied</code> when signing in</h3>
+            <p>Your project is still in <code>Testing</code> mode and your Gmail is not listed as a Test User. Either click <strong>Publish App</strong> (Step 3, recommended) or add your Gmail under <strong>Audience → Test users</strong>.</p>
+          </div>
+          <div class="faq-item">
+            <h3>I see <code>Error 400: redirect_uri_mismatch</code></h3>
+            <p>Your OAuth client was created as <em>Web application</em> instead of <strong>Desktop app</strong>. Go back to Step 4 and create a new client with Application type set to <strong>Desktop app</strong>.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Prefer zero-setup cloud storage?</h3>
+            <p>Rustduck also supports <strong>Microsoft OneDrive</strong>, <strong>S3-compatible object storage</strong> (AWS S3, Cloudflare R2, OSS, COS, MinIO), <strong>SFTP</strong>, <strong>SMB/NAS</strong>, and <strong>WebDAV</strong> without requiring Google Cloud OAuth setup.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 简体中文版本 ==================== -->
+      <article class="doc-content" data-lang="zh">
+        <header class="doc-header">
+          <div class="section-eyebrow">3 分钟图文配置教程</div>
+          <h1>使用个人 OAuth Client ID 连接 Google Drive</h1>
+          <div class="doc-meta">
+            <span><strong>适用版本：</strong>Rustduck（Windows / macOS）</span>
+            <span><strong>费用：</strong>完全免费（无需绑卡）</span>
+            <span><strong>最近更新：</strong>2026 年 12 月 1 日</span>
+          </div>
+        </header>
+
+        <div class="callout callout-amber">
+          <strong>为什么需要填写自己的 Google OAuth Client ID？</strong><br />
+          Rustduck 是一款免费、MIT 开源、无后台服务器的社区桌面软件。Google 现行政策要求对外分发内置完整 Google Drive 权限（<code>auth/drive</code>）的应用每年支付 <strong>$540+ 美元</strong> 进行第三方 CASA 年度安全审计。与知名开源工具 <strong>rclone</strong> 一样，Rustduck 推荐你花 3 分钟免费创建自己的个人 Google Cloud 桌面端凭证——独享 API 配额、零第三方中转，并且拥有完整的 Google Drive 目录浏览与文件管理能力。
+        </div>
+
+        <div class="quick-facts">
+          <div class="quick-fact">
+            <div class="quick-fact-label">预计耗时</div>
+            <div class="quick-fact-value">约 3 分钟（一次性配置）</div>
+          </div>
+          <div class="quick-fact">
+            <div class="quick-fact-label">所需费用</div>
+            <div class="quick-fact-value">100% 免费 · 无需绑信用卡</div>
+          </div>
+          <div class="quick-fact">
+            <div class="quick-fact-label">令牌有效期</div>
+            <div class="quick-fact-value">长期有效（切至已发布模式）</div>
+          </div>
+        </div>
+
+        <!-- 步骤 1 -->
+        <section class="guide-step">
+          <div class="step-header">
+            <span class="step-num">1</span>
+            <h2>在 Google Cloud Console 创建个人项目</h2>
+          </div>
+          <ol>
+            <li>打开 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> 并登录你的 Google 账号。</li>
+            <li>点击左上角的<strong>项目选择器</strong>，然后点击弹窗右上角的 <strong>新建项目（New Project）</strong>。</li>
+            <li>项目名称随意填写（例如 <code>Rustduck Personal</code>），点击<strong>创建（Create）</strong>，并在顶部切换到刚建好的项目。</li>
+          </ol>
+
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 760 220" role="img" aria-label="步骤 1：在 Google Cloud Console 创建个人项目">
+              <rect width="760" height="220" fill="#0d1118" />
+              <rect x="0" y="0" width="760" height="46" fill="#161c28" />
+              <line x1="0" y1="46" x2="760" y2="46" stroke="#283246" />
+              <circle cx="26" cy="23" r="8" fill="#38bdf8" opacity="0.9" />
+              <text x="44" y="28" fill="#e2e8f0" font-size="14" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">Google Cloud</text>
+              <rect x="160" y="9" width="190" height="28" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+              <text x="174" y="27" fill="#fde68a" font-size="12" font-weight="600" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">选择项目 / Select a project ▾</text>
+              <circle cx="350" cy="9" r="10" fill="#f59e0b" />
+              <text x="350" y="13" text-anchor="middle" fill="#0b0d11" font-size="11" font-weight="800" font-family="system-ui, sans-serif">1</text>
+
+              <rect x="160" y="62" width="440" height="140" rx="10" fill="#141925" stroke="#334155" />
+              <text x="182" y="90" fill="#f8fafc" font-size="14" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">新建项目 (New Project)</text>
+              <rect x="478" y="72" width="104" height="26" rx="6" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-width="1.5" />
+              <text x="530" y="89" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">新建项目</text>
+
+              <text x="182" y="118" fill="#94a3b8" font-size="11" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">项目名称 *</text>
+              <rect x="182" y="125" width="280" height="32" rx="6" fill="#0b0e14" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="194" y="145" fill="#f1f5f9" font-size="12.5" font-family="ui-monospace, monospace">Rustduck Personal</text>
+
+              <rect x="486" y="125" width="96" height="32" rx="6" fill="#10b981" />
+              <text x="534" y="145" text-anchor="middle" fill="#052e16" font-size="12" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">创建 Create</text>
+              <text x="182" y="182" fill="#94a3b8" font-size="11" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">无需绑定结算账号或信用卡，全程免费。</text>
+            </svg>
+            <figcaption class="diagram-caption">步骤 1 — 创建并选中你自己的个人 Google Cloud 项目。</figcaption>
+          </figure>
+        </section>
+
+        <!-- 步骤 2 -->
+        <section class="guide-step">
+          <div class="step-header">
+            <span class="step-num">2</span>
+            <h2>启用 Google Drive API</h2>
+          </div>
+          <ol>
+            <li>直接访问 <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener noreferrer">API 库中的 Google Drive API 页面</a>（或在左侧菜单进入 <strong>API 和服务 → 库</strong>，搜索 <code>Google Drive API</code>）。</li>
+            <li>点击蓝色的 <strong>启用（Enable）</strong> 按钮，等待几秒钟启用完成。</li>
+          </ol>
+
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 760 190" role="img" aria-label="步骤 2：启用 Google Drive API">
+              <rect width="760" height="190" fill="#0d1118" />
+              <rect x="0" y="0" width="188" height="190" fill="#121722" />
+              <line x1="188" y1="0" x2="188" y2="190" stroke="#263042" />
+              <text x="18" y="34" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">API 和服务</text>
+              <rect x="10" y="48" width="168" height="30" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1" />
+              <text x="22" y="67" fill="#7dd3fc" font-size="12" font-weight="600" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">库 (Library)</text>
+              <text x="22" y="102" fill="#64748b" font-size="12" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">已启用的 API</text>
+              <text x="22" y="128" fill="#64748b" font-size="12" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">凭据</text>
+
+              <rect x="218" y="24" width="510" height="142" rx="10" fill="#141925" stroke="#2d3748" />
+              <rect x="240" y="44" width="44" height="44" rx="10" fill="#1d4ed8" fill-opacity="0.22" stroke="#38bdf8" />
+              <polygon points="262,53 274,74 250,74" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+              <text x="298" y="63" fill="#f8fafc" font-size="16" font-weight="700" font-family="system-ui, sans-serif">Google Drive API</text>
+              <text x="298" y="82" fill="#94a3b8" font-size="12" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">Google 官方网盘接口 · 在当前项目中启用后即可读写网盘</text>
+
+              <rect x="298" y="104" width="118" height="36" rx="7" fill="#38bdf8" />
+              <text x="357" y="126" text-anchor="middle" fill="#082f49" font-size="13" font-weight="800" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">启用 ENABLE</text>
+              <line x1="426" y1="122" x2="474" y2="122" stroke="#f59e0b" stroke-width="2" />
+              <text x="482" y="126" fill="#fbbf24" font-size="12" font-weight="600" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">点击启用</text>
+            </svg>
+            <figcaption class="diagram-caption">步骤 2 — 在刚刚创建的项目中启用 <strong>Google Drive API</strong>。</figcaption>
+          </figure>
+        </section>
+
+        <!-- 步骤 3 -->
+        <section class="guide-step">
+          <div class="step-header">
+            <span class="step-num">3</span>
+            <h2>初始化 Google Auth Platform 并切换为「已发布」（避免 7 天过期）</h2>
+          </div>
+          <ol>
+            <li>打开 <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener noreferrer">Google Auth Platform → 概览（Overview）</a>，如果尚未配置则点击 <strong>开始使用（Get Started）</strong>：
+              <ul>
+                <li><strong>应用名称（App name）：</strong>随便填，如 <code>Rustduck Personal</code></li>
+                <li><strong>用户支持电子邮件：</strong>选择你的 Gmail 地址</li>
+                <li><strong>目标群体（Audience）：</strong>普通个人账号选 <strong>外部（External）</strong>（Google Workspace 组织账号可选内部）</li>
+                <li><strong>联系信息：</strong>填你的 Gmail 地址 → 点击<strong>创建（Create）</strong></li>
+              </ul>
+            </li>
+            <li>进入左侧 <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener noreferrer">Google Auth Platform → 目标群体（Audience）</a>，点击 <strong>发布应用（Publish App）</strong> 按钮，在弹窗中确认即可。</li>
+          </ol>
+
+          <div class="callout">
+            <strong>非常关键：为什么要点击「Publish App」，且不需要提交审核？</strong><br />
+            如果停留在 <code>测试（Testing）</code> 状态，Google 颁发的刷新令牌（Refresh Token）会<strong>每 7 天自动过期</strong>，导致你每周都要重新登录一次。点击 <strong>Publish App</strong> 切到 <code>正式版（In production）</code> 后，令牌长期有效；<strong>绝对不需要</strong>点进 <em>验证中心（Verification Center）</em> 提交 Google 审核——未验证个人项目默认支持最多 100 名用户，自己使用完全足够。
+          </div>
+
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 760 218" role="img" aria-label="步骤 3：在 Audience 中点击 Publish App，跳过验证中心">
+              <rect width="760" height="218" fill="#0d1118" />
+              <rect x="0" y="0" width="198" height="218" fill="#121722" />
+              <line x1="198" y1="0" x2="198" y2="218" stroke="#263042" />
+              <text x="16" y="30" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui, sans-serif">GOOGLE AUTH PLATFORM</text>
+              <text x="20" y="58" fill="#64748b" font-size="12" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">概览 (Overview)</text>
+              <rect x="10" y="70" width="178" height="30" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+              <text x="20" y="89" fill="#fde68a" font-size="12" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">目标群体 (Audience)</text>
+              <text x="20" y="122" fill="#94a3b8" font-size="12" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">客户端 (Clients · 步骤 4)</text>
+              <text x="20" y="150" fill="#64748b" font-size="12" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">数据访问 (Data Access)</text>
+              <text x="20" y="178" fill="#ef4444" font-size="11.5" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">验证中心（跳过无需提交！）</text>
+
+              <rect x="224" y="22" width="510" height="174" rx="10" fill="#141925" stroke="#2d3748" />
+              <text x="246" y="50" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">发布状态 (Publishing status)</text>
+              <text x="246" y="74" fill="#94a3b8" font-size="12" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">用户类型：外部 (External)</text>
+              <rect x="246" y="88" width="142" height="34" rx="7" fill="#f59e0b" />
+              <text x="317" y="109" text-anchor="middle" fill="#0b0d11" font-size="12" font-weight="800" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">发布应用 Publish App</text>
+
+              <path d="M 396 105 L 430 105" stroke="#10b981" stroke-width="2" />
+              <polygon points="430,100 440,105 430,110" fill="#10b981" />
+              <rect x="446" y="84" width="268" height="44" rx="8" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.5" />
+              <text x="460" y="102" fill="#34d399" font-size="12" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">状态：正式版 (In production)</text>
+              <text x="460" y="119" fill="#a7f3d0" font-size="11" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">令牌不会 7 天过期，长期免重复登录</text>
+
+              <text x="246" y="156" fill="#cbd5e1" font-size="11.5" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">✓ 切完即可，不要点击“准备验证 / Submit for verification”。</text>
+              <text x="246" y="176" fill="#94a3b8" font-size="11" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">✓ 个人自用项目无需任何 Google 审核或费用。</text>
+            </svg>
+            <figcaption class="diagram-caption">步骤 3 — 在 <strong>目标群体 (Audience)</strong> 中点击 <strong>Publish App</strong> 避免 7 天掉登录，直接跳过验证中心。</figcaption>
+          </figure>
+        </section>
+
+        <!-- 步骤 4 -->
+        <section class="guide-step">
+          <div class="step-header">
+            <span class="step-num">4</span>
+            <h2>创建「桌面应用 (Desktop app)」OAuth 客户端</h2>
+          </div>
+          <ol>
+            <li>打开 <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener noreferrer">Google Auth Platform → 客户端（Clients）</a>，点击 <strong>+ 创建客户端（Create Client）</strong>。</li>
+            <li><strong>应用类型（Application type）</strong>务必选择 <strong>桌面应用（Desktop app）</strong>（不要选 Web 应用；桌面应用类型天然支持 Rustduck 的本地回调 <code>http://127.0.0.1</code>，无需手填重定向 URI）。</li>
+            <li>名称填 <code>Rustduck Desktop</code>，点击<strong>创建（Create）</strong>。</li>
+            <li>复制弹窗中生成的 <strong>Client ID</strong>（以 <code>.apps.googleusercontent.com</code> 结尾）和 <strong>Client Secret</strong>（通常以 <code>GOCSPX-</code> 开头）。</li>
+          </ol>
+
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 760 220" role="img" aria-label="步骤 4：创建桌面应用类型的 OAuth Client ID 和 Client Secret">
+              <rect width="760" height="220" fill="#0d1118" />
+              <rect x="22" y="20" width="330" height="180" rx="10" fill="#141925" stroke="#2d3748" />
+              <text x="42" y="48" fill="#f8fafc" font-size="14" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">创建 OAuth 客户端 ID</text>
+              <text x="42" y="76" fill="#94a3b8" font-size="11" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">应用类型 *</text>
+              <rect x="42" y="84" width="290" height="32" rx="6" fill="#0b0e14" stroke="#f59e0b" stroke-width="1.8" />
+              <text x="54" y="104" fill="#fde68a" font-size="12.5" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">桌面应用 (Desktop app) ▾</text>
+              <text x="42" y="138" fill="#94a3b8" font-size="11" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">名称 *</text>
+              <rect x="42" y="146" width="190" height="30" rx="6" fill="#0b0e14" stroke="#334155" />
+              <text x="54" y="165" fill="#e2e8f0" font-size="12" font-family="ui-monospace, monospace">Rustduck Desktop</text>
+              <rect x="244" y="146" width="88" height="30" rx="6" fill="#38bdf8" />
+              <text x="288" y="165" text-anchor="middle" fill="#082f49" font-size="12" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">创建</text>
+
+              <line x1="364" y1="110" x2="394" y2="110" stroke="#10b981" stroke-width="2" />
+              <polygon points="394,105 404,110 394,115" fill="#10b981" />
+
+              <rect x="412" y="20" width="326" height="180" rx="10" fill="#141925" stroke="#10b981" stroke-opacity="0.55" />
+              <text x="432" y="48" fill="#34d399" font-size="14" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">已创建 OAuth 客户端（复制两项）</text>
+
+              <text x="432" y="76" fill="#94a3b8" font-size="11" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">客户端 ID (Client ID)</text>
+              <rect x="432" y="83" width="286" height="30" rx="6" fill="#0b0e14" stroke="#334155" />
+              <text x="442" y="102" fill="#fde68a" font-size="11" font-family="ui-monospace, monospace">123456-abc...apps.googleusercontent.com</text>
+
+              <text x="432" y="134" fill="#94a3b8" font-size="11" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">客户端密钥 (Client Secret)</text>
+              <rect x="432" y="141" width="286" height="30" rx="6" fill="#0b0e14" stroke="#334155" />
+              <text x="442" y="160" fill="#fde68a" font-size="11" font-family="ui-monospace, monospace">GOCSPX-xxxxxxxxxxxxxxxxxxxxxxxx</text>
+            </svg>
+            <figcaption class="diagram-caption">步骤 4 — 选择 <strong>桌面应用 (Desktop app)</strong>，并复制生成的 Client ID 与 Client Secret。</figcaption>
+          </figure>
+        </section>
+
+        <!-- 步骤 5 -->
+        <section class="guide-step">
+          <div class="step-header">
+            <span class="step-num">5</span>
+            <h2>粘贴回 Rustduck 并完成首次浏览器授权</h2>
+          </div>
+          <ol>
+            <li>回到 Rustduck 客户端，选择 <strong>Google Drive</strong> 协议，将刚才复制的 <strong>Client ID</strong> 与 <strong>Client Secret</strong> 分别粘贴到对应输入框中，点击 <strong>浏览器登录授权</strong>。</li>
+            <li>浏览器打开 Google 授权页后，会看到「<em>Google 尚未验证此应用（Google hasn't verified this app）</em>」提示——这完全正常，因为这是你自己创建的个人项目。</li>
+            <li>点击左下角 <strong>高级（Advanced）</strong> → 点击 <strong>转至 Rustduck Personal（不安全）</strong> → 勾选 Google Drive 文件访问权限 → 点击 <strong>继续（Continue）</strong>。</li>
+            <li>授权完成后 Rustduck 会自动接收本地回环令牌，并加密存入 <strong>Windows 凭据管理器 / macOS 钥匙串</strong>，点击<strong>连接</strong>即可畅快使用！</li>
+          </ol>
+
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 760 232" role="img" aria-label="步骤 5：在 Rustduck 填入凭证并通过个人未验证应用提示">
+              <rect width="760" height="232" fill="#0d1118" />
+              <rect x="22" y="20" width="332" height="192" rx="10" fill="#141925" stroke="#2d3748" />
+              <text x="40" y="46" fill="#f8fafc" font-size="13.5" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">Rustduck · Google Drive 配置</text>
+              <text x="40" y="72" fill="#94a3b8" font-size="11" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">OAuth Client ID</text>
+              <rect x="40" y="79" width="296" height="28" rx="6" fill="#0b0e14" stroke="#334155" />
+              <text x="50" y="97" fill="#cbd5e1" font-size="11" font-family="ui-monospace, monospace">123456-abc...apps.googleusercontent.com</text>
+              <text x="40" y="126" fill="#94a3b8" font-size="11" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">OAuth Client Secret</text>
+              <rect x="40" y="133" width="296" height="28" rx="6" fill="#0b0e14" stroke="#334155" />
+              <text x="50" y="151" fill="#cbd5e1" font-size="11" font-family="ui-monospace, monospace">GOCSPX-••••••••••••••••••••••••</text>
+              <rect x="196" y="172" width="140" height="28" rx="6" fill="#38bdf8" />
+              <text x="266" y="190" text-anchor="middle" fill="#082f49" font-size="11.5" font-weight="800" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">浏览器登录授权</text>
+
+              <line x1="366" y1="116" x2="394" y2="116" stroke="#f59e0b" stroke-width="2" />
+              <polygon points="394,111 404,116 394,121" fill="#f59e0b" />
+
+              <rect x="412" y="20" width="326" height="192" rx="10" fill="#181f2e" stroke="#f59e0b" stroke-opacity="0.5" />
+              <circle cx="440" cy="48" r="12" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" />
+              <text x="440" y="53" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="800" font-family="system-ui, sans-serif">!</text>
+              <text x="462" y="52" fill="#f8fafc" font-size="13.5" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">Google 尚未验证此应用</text>
+              <text x="432" y="78" fill="#94a3b8" font-size="11" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">个人自建应用均会显示此页面，放心放行即可。</text>
+
+              <rect x="432" y="96" width="164" height="26" rx="5" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" />
+              <text x="514" y="113" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">1. 点击 高级 / Advanced</text>
+
+              <rect x="432" y="132" width="286" height="28" rx="5" fill="#10b981" fill-opacity="0.14" stroke="#10b981" />
+              <text x="444" y="150" fill="#34d399" font-size="11.5" font-weight="700" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">2. 点击 转至 Rustduck Personal（不安全）</text>
+
+              <text x="432" y="186" fill="#cbd5e1" font-size="11.5" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">3. 勾选 Google Drive 权限 → 点击 <tspan fill="#38bdf8" font-weight="700">继续 (Continue)</tspan></text>
+            </svg>
+            <figcaption class="diagram-caption">步骤 5 — 在 Rustduck 粘贴两项凭证，并在首次授权页点击 <strong>高级 → 转至 ...（不安全）</strong>。</figcaption>
+          </figure>
+        </section>
+
+        <h2>常见问题与排查 (FAQ)</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>在 Google Cloud Console 创建项目需要付费或绑定信用卡吗？</h3>
+            <p>不需要。创建个人项目、启用 Google Drive API 与生成桌面端 OAuth 客户端完全免费，不需要开通计费（Billing）。</p>
+          </div>
+          <div class="faq-item">
+            <h3>为什么用了 7 天之后提示登录失效、需要重新授权？</h3>
+            <p>这是因为目标群体（Audience）还停留在 <code>测试 (Testing)</code> 状态。前往 <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener noreferrer">目标群体页面</a> 点击 <strong>发布应用（Publish App）</strong>（见步骤 3），然后回 Rustduck 重新授权一次即可长期有效。</p>
+          </div>
+          <div class="faq-item">
+            <h3>登录时提示 <code>Error 403: access_denied</code> 怎么办？</h3>
+            <p>你的项目仍处于 <code>Testing</code> 模式且未把当前 Gmail 加入测试用户。推荐直接按步骤 3 点击 <strong>Publish App</strong>，或者在 <strong>Audience → Test users</strong> 中添加自己的 Gmail。</p>
+          </div>
+          <div class="faq-item">
+            <h3>登录时提示 <code>Error 400: redirect_uri_mismatch</code> 怎么办？</h3>
+            <p>创建 OAuth 客户端时错选成了「Web 应用」。回到步骤 4 重新创建一个应用类型为 <strong>桌面应用（Desktop app）</strong> 的客户端即可。</p>
+          </div>
+          <div class="faq-item">
+            <h3>想要开箱即用、免配置的云盘或存储方案？</h3>
+            <p>Rustduck 原生支持 <strong>Microsoft OneDrive</strong>、<strong>S3 对象存储</strong>（AWS S3、Cloudflare R2、阿里云 OSS、腾讯云 COS、MinIO）、<strong>SFTP</strong>、<strong>SMB/NAS</strong> 与 <strong>WebDAV</strong>，均无需配置 Google Cloud OAuth。</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text);">Rustduck</strong> — Copyright &copy; 2026 Rustduck Contributors &amp; Eclosion (<a href="mailto:hiro@eclosion.ai">hiro@eclosion.ai</a>).
+      </div>
+      <div class="footer-links">
+        <a href="./index.html" data-lang="en">Home</a>
+        <a href="./index.html" data-lang="zh">首页</a>
+        <a href="./google-drive-setup.html" data-lang="en">Google Drive Guide</a>
+        <a href="./google-drive-setup.html" data-lang="zh">Google Drive 教程</a>
+        <a href="./privacy.html" data-lang="en">Privacy Policy</a>
+        <a href="./privacy.html" data-lang="zh">隐私政策</a>
+        <a href="./terms.html" data-lang="en">Terms of Service</a>
+        <a href="./terms.html" data-lang="zh">用户服务协议</a>
+        <a href="https://github.com/CyberTianzun/Rustduck" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
